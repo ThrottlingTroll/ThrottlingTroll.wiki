@@ -14,7 +14,7 @@ Then you need to initialize ThrottlingTroll at your project's startup. This is d
 
 ## How to initialize and configure
 
-Three different ways of configuring limits/settings are supported:
+Three different ways of configuring rules/limits/settings are supported:
 
   * [Statically, aka via `appsettings.json/host.json`](https://github.com/ThrottlingTroll/ThrottlingTroll/tree/main/ThrottlingTroll.AspNet#to-configure-via-appsettingsjson). Simplest.
   * [Programmatically, at startup](https://github.com/ThrottlingTroll/ThrottlingTroll/tree/main/ThrottlingTroll.AspNet#to-configure-programmatically). Allows to have any kind of complicated initialization logic.
