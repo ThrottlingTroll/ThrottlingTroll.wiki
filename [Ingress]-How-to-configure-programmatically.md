@@ -19,7 +19,18 @@ app.UseThrottlingTroll(options =>
             },
 
             // add more rules here...
+        },
+
+        WhiteList = new[] 
+        {
+            new RequestFilter
+            {
+                UriPattern = "/api/healthcheck"
+            },
+
+            // add more whitelisted URLs here...
         }
+
     };
 });
 ```
