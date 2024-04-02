@@ -30,7 +30,6 @@ app.UseThrottlingTroll(options =>
 
             // add more whitelisted URLs here...
         }
-
     };
 });
 ```
