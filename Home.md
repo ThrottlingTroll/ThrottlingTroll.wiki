@@ -9,10 +9,11 @@ Depending on the platform your project is using, you need to install the correct
 | Package: | [ThrottlingTroll](https://www.nuget.org/packages/ThrottlingTroll)  | [ThrottlingTroll.AzureFunctions](https://www.nuget.org/packages/ThrottlingTroll.AzureFunctions)  | [ThrottlingTroll.AzureFunctionsAspNet](https://www.nuget.org/packages/ThrottlingTroll.AzureFunctionsAspNet)  |
 | Sources: | [ThrottlingTroll.AspNet](https://github.com/ThrottlingTroll/ThrottlingTroll/tree/main/ThrottlingTroll.AspNet)  | [ThrottlingTroll.AzureFunctions](https://github.com/ThrottlingTroll/ThrottlingTroll/tree/main/ThrottlingTroll.AzureFunctions)  | [ThrottlingTroll.AzureFunctionsAspNet](https://github.com/ThrottlingTroll/ThrottlingTroll/tree/main/ThrottlingTroll.AzureFunctionsAspNet)  |
 
+Note that *egress* rate limiting functionality (self-limiting HttpClient) can actually be used in *any* .NET project, and for that you just need to install this [ThrottlingTroll](https://www.nuget.org/packages/ThrottlingTroll) package.
 
-Then you need to initialize ThrottlingTroll at your project's startup. This is done by calling one or another form of **.UseThrottlingTroll()** method.
+## [Ingress] How to initialize and configure
 
-## How to initialize and configure
+You will need to call one or another form of **.UseThrottlingTroll()** method at your service's startup.
 
 Three different ways of configuring rules/limits/settings are supported:
 
