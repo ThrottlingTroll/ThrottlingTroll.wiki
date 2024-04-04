@@ -18,6 +18,6 @@ You will need to call one or another form of **.UseThrottlingTroll()** method at
 Three different ways of configuring rules/limits/settings are supported:
 
   * [Statically, aka via `appsettings.json/host.json`](%5BIngress%5D-How-to-configure-statically-(via-config-files)). Simplest.
-  * [Programmatically, at startup](https://github.com/ThrottlingTroll/ThrottlingTroll/wiki/%5BIngress%5D-How-to-configure-programmatically). Allows to have any kind of complicated initialization logic.
-  * [Reactively](https://github.com/ThrottlingTroll/ThrottlingTroll/tree/main/ThrottlingTroll.AspNet#to-configure-dynamically). You provide a routine, that fetches limits from wherever, and an **IntervalToReloadConfigInSeconds** for that routine to be called periodically by ThrottlingTroll. Allows to reconfigure rules and limits on-the-fly, *without restarting your service*.
+  * [Programmatically, at startup](%5BIngress%5D-How-to-configure-programmatically). Allows to have any kind of complicated initialization logic.
+  * [Reactively](%5BIngress%5D-How-to-configure-reactively). You provide a routine, that fetches limits from wherever, and an **IntervalToReloadConfigInSeconds** for that routine to be called periodically by ThrottlingTroll. Allows to reconfigure rules and limits on-the-fly, *without restarting your service*.
 
