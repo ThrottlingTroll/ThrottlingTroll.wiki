@@ -13,9 +13,7 @@ Note that *egress* rate limiting functionality (self-limiting HttpClient) can ac
 
 ## [Ingress] How to initialize and configure
 
-You will need to call one or another form of **.UseThrottlingTroll()** method at your service's startup.
-
-Three different ways of configuring rules/limits/settings are supported:
+You will need to call one or another form of **.UseThrottlingTroll()** method at your service's startup. Which version of it to call depends on which way of configuring rules/limits/settings you prefer. Three different ways are supported:
 
   * [Statically, aka via `appsettings.json/host.json`](%5BIngress%5D-How-to-configure-statically-(via-config-files)). Simplest.
   * [Programmatically, at startup](%5BIngress%5D-How-to-configure-programmatically). Allows to have any kind of complicated initialization logic.
