@@ -19,3 +19,10 @@ You will need to call one or another form of **.UseThrottlingTroll()** method at
   * [Programmatically, at startup](120.-%5BIngress%5D-How-to-configure-programmatically). Allows to have any kind of complicated initialization logic.
   * [Reactively](130.-%5BIngress%5D-How-to-configure-reactively). You provide a routine, that fetches limits from wherever, and an **IntervalToReloadConfigInSeconds** for that routine to be called periodically by ThrottlingTroll. Allows to reconfigure rules and limits on-the-fly, *without restarting your service*.
 
+## [Egress] How to initialize and configure
+
+ThrottlingTroll allows you to configure and use a self-limiting HttpClient (the one that automatically returns an error response *without making the actual HTTP call*, once a configured limit is exceeded). You can initialize those HttpClient instances in three different ways:
+
+  * [Statically, aka via `appsettings.json/host.json`](210.-%5BEgress%5D-How-to-configure-statically-(via-config-files)). Simplest.
+  * [Programmatically](220.-%5BEgress%5D-How-to-configure-programmatically). Allows to have any kind of complicated initialization logic.
+  * [Reactively](230.-%5BEgress%5D-How-to-configure-reactively). You provide a routine, that fetches limits from wherever, and an **IntervalToReloadConfigInSeconds** for that routine to be called periodically by ThrottlingTroll. Allows to reconfigure rules and limits on-the-fly, *without restarting your service*.
