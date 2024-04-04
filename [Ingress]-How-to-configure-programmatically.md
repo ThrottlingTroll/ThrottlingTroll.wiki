@@ -1,5 +1,4 @@
-### At your service's startup call `.UseThrottlingTroll(options)` 
-And provide throttling rules and whitelisted URLs via `options.Config` property:
+At your service's startup call `.UseThrottlingTroll(options)` and provide throttling rules and whitelisted URLs via `options.Config` property:
 ```
 app.UseThrottlingTroll(options =>
 {
