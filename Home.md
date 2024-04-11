@@ -28,3 +28,7 @@ ThrottlingTroll allows you to configure and use a self-limiting HttpClient (the 
   * [Statically, aka via `appsettings.json/host.json`](210.-%5BEgress%5D-How-to-configure-statically-(via-config-files)). Simplest.
   * [Programmatically](220.-%5BEgress%5D-How-to-configure-programmatically). Allows to have any kind of complicated initialization logic.
   * [Reactively](230.-%5BEgress%5D-How-to-configure-reactively). You provide a routine, that fetches limits from wherever, and an **IntervalToReloadConfigInSeconds** for that routine to be called periodically by ThrottlingTroll. Allows to reconfigure rules and limits on-the-fly, *without restarting your service*.
+
+## Supported Rate Limiting algorithms
+
+[Are documented here](410.-Rate-Limiting-Algorithms).
