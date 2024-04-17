@@ -32,3 +32,28 @@ ThrottlingTroll allows you to configure and use a self-limiting HttpClient (the 
 ## Supported Rate Limiting algorithms
 
 [Are documented here](410.-Rate-Limiting-Algorithms).
+
+## Supported Counter Stores.
+
+All out-of-the-box counter store implementations [are documented here](510.-Counter-Stores). And you can always create and use your own custom [ICounterStore](https://github.com/ThrottlingTroll/ThrottlingTroll/blob/main/ThrottlingTroll.Core/CounterStores/ICounterStore.cs) implementation.
+
+By default, the built-in [MemoryCacheCounterStore](https://github.com/ThrottlingTroll/ThrottlingTroll/wiki/510.-Counter-Stores#-default-memorycachecounterstore) is used. To plug in another store:
+
+### EITHER put **ICounterStore** implementation instance into your DI container:
+
+```
+   builder.Services.AddSingleton<ICounterStore>(
+      new MyCounterCounterStore(...)
+   );
+```
+
+### OR provide that instance via **.UseThrottlingTroll()** method:
+
+```
+   app.UseThrottlingTroll(options =>
+   {
+      options.CounterStore = new MyCounterStore(...);
+   });
+```
+
+NOTE that [ICounterStore](https://github.com/ThrottlingTroll/ThrottlingTroll/blob/main/ThrottlingTroll.Core/CounterStores/ICounterStore.cs) implementations are supposed to be thread-safe.
