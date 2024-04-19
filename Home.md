@@ -59,3 +59,19 @@ app.UseThrottlingTroll(options =>
 ```
 
 NOTE, that [ICounterStore](https://github.com/ThrottlingTroll/ThrottlingTroll/blob/main/ThrottlingTroll.Core/CounterStores/ICounterStore.cs) implementations are supposed to be thread-safe.
+
+
+# Logging
+
+By default, ThrottlingTroll will try to get and use an **ILogger<ThrottlingTroll>** instance from your DI container.
+
+Instead you can provide your custom logging routine, e.g.:
+```
+app.UseThrottlingTroll(options =>
+{
+    options.Log = (level, msg) => 
+    {
+        Console.WriteLine($"Severity: {level}. Message: {msg}");
+    };
+});
+```
