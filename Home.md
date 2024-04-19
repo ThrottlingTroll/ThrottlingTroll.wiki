@@ -75,3 +75,39 @@ app.UseThrottlingTroll(options =>
     };
 });
 ```
+
+# Exception handling
+
+The way internal ThrottlingTroll's exceptions are handled is controlled by **RateLimitMethod.ShouldThrowOnFailures** value.
+
+For most [rate limiting algorithm](410.-Rate-Limiting-Algorithms) the default value for this property is **false**, but for [Semaphore rate limiter](410.-Rate-Limiting-Algorithms#-semaphore) the default value is **true**. You can always configure this value explicitly:
+
+```
+app.UseThrottlingTroll(options =>
+{
+    // ...
+
+    options.Config = new ThrottlingTrollConfig
+    {
+        Rules = new[]
+        {
+            new ThrottlingTrollRule
+            {
+                LimitMethod = new FixedWindowRateLimitMethod
+                {
+                    PermitLimit = 1,
+                    IntervalInSeconds = 2,
+                    ShouldThrowOnFailures = true
+                }
+            }
+        }
+    };
+
+    // ...
+});
+```
+
+When **ShouldThrowOnFailures** is set to **false**, ThrottlingTroll will log its internal exceptions and *allow the request to be further processed*.
+This means that, if e.g. you are using [Redis counter store](510.-Counter-Stores#-throttlingtrollcounterstoresredis) and your Redis instance is malfunctioning, the rate limiting *will not be applied*.
+
+When **ShouldThrowOnFailures** is set to **true**, ThrottlingTroll will log and rethrow its internal exceptions. This means that, if e.g. you are using [Redis counter store](510.-Counter-Stores#-throttlingtrollcounterstoresredis) and your Redis instance is malfunctioning, your service will be broken.
