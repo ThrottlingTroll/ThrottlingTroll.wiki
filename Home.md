@@ -110,4 +110,4 @@ app.UseThrottlingTroll(options =>
 When **ShouldThrowOnFailures** is set to **false**, ThrottlingTroll will log its internal exceptions and *allow the request to be further processed*.
 This means that, if e.g. you are using [Redis counter store](510.-Counter-Stores#-throttlingtrollcounterstoresredis) and your Redis instance is malfunctioning, the rate limiting *will not be applied*.
 
-When **ShouldThrowOnFailures** is set to **true**, ThrottlingTroll will log and rethrow its internal exceptions. This means that, if e.g. you are using [Redis counter store](510.-Counter-Stores#-throttlingtrollcounterstoresredis) and your Redis instance is malfunctioning, your service will be broken.
+When **ShouldThrowOnFailures** is set to **true**, ThrottlingTroll will log and rethrow its internal exceptions. This means that, if e.g. you are using [Redis counter store](510.-Counter-Stores#-throttlingtrollcounterstoresredis) and your Redis instance is malfunctioning, *your service will be broken*.
