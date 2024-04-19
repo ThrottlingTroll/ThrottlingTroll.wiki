@@ -63,7 +63,7 @@ NOTE, that [ICounterStore](https://github.com/ThrottlingTroll/ThrottlingTroll/bl
 
 # Logging
 
-By default, ThrottlingTroll will try to get and use an **ILogger<ThrottlingTroll>** instance from your DI container.
+By default, ThrottlingTroll will try to get and use an **ILogger** instance from your DI container.
 
 Instead you can provide your custom logging routine, e.g.:
 ```
