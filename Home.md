@@ -80,7 +80,7 @@ app.UseThrottlingTroll(options =>
 
 The way internal ThrottlingTroll's exceptions are handled is controlled by **RateLimitMethod.ShouldThrowOnFailures** value.
 
-For most [rate limiting algorithm](410.-Rate-Limiting-Algorithms) the default value for this property is **false**, but for [Semaphore rate limiter](410.-Rate-Limiting-Algorithms#-semaphore) the default value is **true**. You can always configure this value explicitly:
+For most [rate limiting algorithms](410.-Rate-Limiting-Algorithms) the default value for this property is **false**, but for [Semaphore rate limiter](410.-Rate-Limiting-Algorithms#-semaphore) the default value is **true**. You can always configure this value explicitly:
 
 ```
 app.UseThrottlingTroll(options =>
