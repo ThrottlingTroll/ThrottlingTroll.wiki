@@ -1,6 +1,6 @@
 # Installing from NuGet
 
-ThrottlingTroll works with ASP.NET Core, Azure Functions (.NET Isolated) and Azure Functions with ASP.NET Core Integration.
+ThrottlingTroll works with ASP.NET Core, Azure Functions (.NET Isolated) and Azure Functions with [ASP.NET Core Integration](https://learn.microsoft.com/en-us/azure/azure-functions/dotnet-isolated-process-guide?tabs=windows#aspnet-core-integration).
 
 Depending on the platform your project is using, you need to install the correct ThrottlingTroll's NuGet package:
 
@@ -10,6 +10,7 @@ Depending on the platform your project is using, you need to install the correct
 | Sources: | [ThrottlingTroll.AspNet](https://github.com/ThrottlingTroll/ThrottlingTroll/tree/main/ThrottlingTroll.AspNet)  | [ThrottlingTroll.AzureFunctions](https://github.com/ThrottlingTroll/ThrottlingTroll/tree/main/ThrottlingTroll.AzureFunctions)  | [ThrottlingTroll.AzureFunctionsAspNet](https://github.com/ThrottlingTroll/ThrottlingTroll/tree/main/ThrottlingTroll.AzureFunctionsAspNet)  |
 | Samples: | [ThrottlingTrollSampleWeb](https://github.com/ThrottlingTroll/ThrottlingTroll/tree/main/samples/ThrottlingTrollSampleWeb)  | [ThrottlingTrollSampleFunction](https://github.com/ThrottlingTroll/ThrottlingTroll/tree/main/samples/ThrottlingTrollSampleFunction) [ThrottlingTrollSampleDotNet6InProcDurableFunction](https://github.com/ThrottlingTroll/ThrottlingTroll/tree/main/samples/ThrottlingTrollSampleDotNet6InProcDurableFunction) | [ThrottlingTrollSampleAspNetFunction](https://github.com/ThrottlingTroll/ThrottlingTroll/tree/main/samples/ThrottlingTrollSampleAspNetFunction)  |
 
+To see whether your Functions project uses [ASP.NET Core Integration](https://learn.microsoft.com/en-us/azure/azure-functions/dotnet-isolated-process-guide?tabs=windows#aspnet-core-integration), check your startup code. ASP.Net Core Integration projects usually contain `.ConfigureFunctionsWebApplication()` setup method there.
 
 Note that *egress* rate limiting functionality (self-limiting HttpClient) can actually be used in *any* .NET project, and for that you just need to install this [ThrottlingTroll](https://www.nuget.org/packages/ThrottlingTroll) package.
 
