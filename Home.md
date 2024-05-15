@@ -16,11 +16,16 @@ Note that *egress* rate limiting functionality (self-limiting HttpClient) can ac
 
 # [Ingress] How to initialize and configure
 
-You will need to call one or another form of **.UseThrottlingTroll()** method at your service's startup. Which version of it to call depends on which way of configuring rules/limits/settings you prefer. Three different ways are supported:
+You will need to call one or another form of **.UseThrottlingTroll()** method at your service's startup. Which version of it to call depends on which way of configuring rules/limits/settings you prefer. Four different ways are supported:
 
+  * [Declaratively, aka using ThrottlingTrollAttribute](105.-%5BIngress%5D-How-to-configure-declaratively-(with-attributes)). Aims for best readability.
   * [Statically, aka via `appsettings.json/host.json`](110.-%5BIngress%5D-How-to-configure-statically-(via-config-files)). Simplest.
   * [Programmatically, at startup](120.-%5BIngress%5D-How-to-configure-programmatically). Allows to have any kind of complicated initialization logic.
   * [Reactively](130.-%5BIngress%5D-How-to-configure-reactively). You provide a routine, that fetches limits from wherever, and an **IntervalToReloadConfigInSeconds** for that routine to be called periodically by ThrottlingTroll. Allows to reconfigure rules and limits on-the-fly, *without restarting your service*.
+
+You can combine all four approaches in the same solution - ThrottlingTroll will just make up an aggregate of all rules and settings configured in one way or another. E.g. it might be useful to define some global limits statically or declaratively, and then fine-tune them on-the-go via a [GetConfigFunc](130.-%5BIngress%5D-How-to-configure-reactively).
+
+The current effective set of rules and settings is always available to your code via `this.HttpContext.GetThrottlingTrollConfig()` or `request.FunctionContext.GetThrottlingTrollConfig()` extension methods.
 
 # [Egress] How to initialize and configure
 
