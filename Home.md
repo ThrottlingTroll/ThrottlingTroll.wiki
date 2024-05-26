@@ -37,7 +37,9 @@ ThrottlingTroll allows you to configure and use a self-limiting HttpClient (the 
 
 # Supported Rate Limiting algorithms
 
-[Are documented here](410.-Rate-Limiting-Algorithms).
+* [FixedWindow](410.-Rate-Limiting-Algorithms#-fixedwindow).
+* [SlidingWindow](410.-Rate-Limiting-Algorithms#-slidingwindow).
+* [Semaphore](410.-Rate-Limiting-Algorithms#-semaphore) aka Concurrency Limiter.
 
 Note that if `Algorithm` value is not specified in config settings, the default [FixedWindow](410.-Rate-Limiting-Algorithms#-fixedwindow) will be used.
 
