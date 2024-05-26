@@ -35,7 +35,7 @@ ThrottlingTroll allows you to configure and use a self-limiting HttpClient (the 
   * [Programmatically](220.-%5BEgress%5D-How-to-configure-programmatically). Allows to have any kind of complicated initialization logic.
   * [Reactively](230.-%5BEgress%5D-How-to-configure-reactively). You provide a routine, that fetches limits from wherever, and an **IntervalToReloadConfigInSeconds** for that routine to be called periodically by ThrottlingTroll. Allows to reconfigure rules and limits on-the-fly, *without restarting your service*.
 
-# Supported Rate Limiting algorithms
+# [Supported Rate Limiting algorithms](410.-Rate-Limiting-Algorithms)
 
 * [FixedWindow](410.-Rate-Limiting-Algorithms#-fixedwindow).
 * [SlidingWindow](410.-Rate-Limiting-Algorithms#-slidingwindow).
@@ -43,11 +43,17 @@ ThrottlingTroll allows you to configure and use a self-limiting HttpClient (the 
 
 Note that if `Algorithm` value is not specified in config settings, the default [FixedWindow](410.-Rate-Limiting-Algorithms#-fixedwindow) will be used.
 
-# Supported Counter Stores
+# [Supported Counter Stores](510.-Counter-Stores)
 
 By default, counters are stored in [MemoryCacheCounterStore](510.-Counter-Stores#-default-memorycachecounterstore) (in local memory).
 
-Other out-of-the-box Counter Stores [are documented here](510.-Counter-Stores). You can use one of them, or you can create and use your own custom implementation of [ICounterStore](https://github.com/ThrottlingTroll/ThrottlingTroll/blob/main/ThrottlingTroll.Core/CounterStores/ICounterStore.cs) interface.
+Other out-of-the-box Counter Stores are:
+
+* [ThrottlingTroll.CounterStores.Redis](510.-Counter-Stores#-throttlingtrollcounterstoresredis)
+* [ThrottlingTroll.CounterStores.DistributedCache](510.-Counter-Stores#-throttlingtrollcounterstoresdistributedcache)
+* [ThrottlingTroll.CounterStores.AzureTable](510.-Counter-Stores#-throttlingtrollcounterstoresazuretable)
+
+You can use one of them, or you can create and use your own custom implementation of [ICounterStore](https://github.com/ThrottlingTroll/ThrottlingTroll/blob/main/ThrottlingTroll.Core/CounterStores/ICounterStore.cs) interface.
 
 To configure a Counter Store to be used:
 
