@@ -52,6 +52,7 @@ Other out-of-the-box Counter Stores are:
 * [ThrottlingTroll.CounterStores.Redis](510.-Counter-Stores#-throttlingtrollcounterstoresredis)
 * [ThrottlingTroll.CounterStores.DistributedCache](510.-Counter-Stores#-throttlingtrollcounterstoresdistributedcache)
 * [ThrottlingTroll.CounterStores.AzureTable](510.-Counter-Stores#-throttlingtrollcounterstoresazuretable)
+* [ThrottlingTroll.CounterStores.EfCore](510.-Counter-Stores#-throttlingtrollcounterstoresefcore)
 
 You can use one of them, or you can create and use your own custom implementation of [ICounterStore](https://github.com/ThrottlingTroll/ThrottlingTroll/blob/main/ThrottlingTroll.Core/CounterStores/ICounterStore.cs) interface.
 
