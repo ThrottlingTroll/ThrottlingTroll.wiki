@@ -152,6 +152,7 @@ Since [version 7.3](https://github.com/ThrottlingTroll/ThrottlingTroll/releases/
 , then configure an exporter to your favourite observability tool - and you should see ThrottlingTroll's metrics and traces there.
 
 Here is a sample trace (as it appears in Azure Monitor):
+
 ![image](https://github.com/user-attachments/assets/259b5662-9bb8-4bb1-9284-c4d106665064)
 
 List of metrics (counters) emitted by ThrottlingTroll's meter:
