@@ -127,3 +127,39 @@ When **ShouldThrowOnFailures** is set to **false**, ThrottlingTroll will log its
 This means that, if e.g. you are using [Redis counter store](510.-Counter-Stores#-throttlingtrollcounterstoresredis) and your Redis instance is malfunctioning, the rate limiting *will not be applied*.
 
 When **ShouldThrowOnFailures** is set to **true**, ThrottlingTroll will log and rethrow its internal exceptions. This means that, if e.g. you are using [Redis counter store](510.-Counter-Stores#-throttlingtrollcounterstoresredis) and your Redis instance is malfunctioning, *your service will be broken*.
+
+
+# Telemetry
+
+Since [version 7.3](https://github.com/ThrottlingTroll/ThrottlingTroll/releases/tag/v7.3) ThrottlingTroll is instrumented with [OpenTelemetry](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/observability-with-otel). Here is how to subscribe to ThrottlingTroll's metric and trace sources:
+    ```
+    var otel = builder.Services.AddOpenTelemetry();
+    
+    otel.WithMetrics(metrics =>
+    {
+        //...
+    
+        metrics.AddMeter("ThrottlingTroll");
+    });
+    
+    otel.WithTracing(tracing =>
+    {
+        //...
+    
+        tracing.AddSource("ThrottlingTroll");
+    });
+    ```
+, then configure an exporter to your favourite observability tool - and you should see ThrottlingTroll's metrics and traces there.
+
+Here is a sample trace (as it appears in Azure Monitor):
+![image](https://github.com/user-attachments/assets/259b5662-9bb8-4bb1-9284-c4d106665064)
+
+List of metrics (counters) emitted by ThrottlingTroll's meter:
+
+* `throttlingtroll.ingress.rules_matched` - counts how many rate limiting rules were matched by incoming requests.
+* `throttlingtroll.ingress.requests_throttled` - counts how many incoming requests were throttled (hit the limit).
+* `throttlingtroll.egress.rules_matched` - counts how many rate limiting rules were matched by outgoing requests.
+* `throttlingtroll.egress.requests_throttled` - counts how many outgoing requests were throttled (hit the limit).
+* `throttlingtroll.internal_failures` - counts how many internal failures ThrottlingTroll experienced".
+* `throttlingtroll.get_config_func_successes` - counts how many times ThrottlingTrollOptions.GetConfigFunc was successfully called.
+* `throttlingtroll.get_config_func_failures` - counts how many times ThrottlingTrollOptions.GetConfigFunc failed.
