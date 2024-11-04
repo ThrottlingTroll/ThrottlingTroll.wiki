@@ -164,6 +164,6 @@ List of metrics (counters) emitted by ThrottlingTroll's meter:
 * `throttlingtroll.ingress.requests_throttled` - counts how many incoming requests were throttled (hit the limit).
 * `throttlingtroll.egress.rules_matched` - counts how many rate limiting rules were matched by outgoing requests.
 * `throttlingtroll.egress.requests_throttled` - counts how many outgoing requests were throttled (hit the limit).
-* `throttlingtroll.internal_failures` - counts how many internal failures ThrottlingTroll experienced".
+* `throttlingtroll.internal_failures` - counts how many internal failures ThrottlingTroll experienced.
 * `throttlingtroll.get_config_func_successes` - counts how many times ThrottlingTrollOptions.GetConfigFunc was successfully called.
 * `throttlingtroll.get_config_func_failures` - counts how many times ThrottlingTrollOptions.GetConfigFunc failed.
