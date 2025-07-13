@@ -35,6 +35,12 @@ ThrottlingTroll allows you to configure and use a self-limiting HttpClient (the 
   * [Programmatically](220.-%5BEgress%5D-How-to-configure-programmatically). Allows to have any kind of complicated initialization logic.
   * [Reactively](230.-%5BEgress%5D-How-to-configure-reactively). You provide a routine, that fetches limits from wherever, and an **IntervalToReloadConfigInSeconds** for that routine to be called periodically by ThrottlingTroll. Allows to reconfigure rules and limits on-the-fly, *without restarting your service*.
 
+# [Generic, aka usable in any .NET project] How to initialize and configure
+
+Just create an instance of [ThrottlingTroll](https://github.com/ThrottlingTroll/ThrottlingTroll/blob/main/ThrottlingTroll.Core/ThrottlingTroll.cs) class.  Alternatively, use `.AddThrottlingTroll()` extension method to add an instance of [IThrottlingTroll](https://github.com/ThrottlingTroll/ThrottlingTroll/blob/main/ThrottlingTroll.Core/IThrottlingTroll.cs) to your DI container.
+
+Then use `IThrottlingTroll.WithThrottlingTroll()` methods to limit your payloads.
+
 # [Supported Rate Limiting algorithms](410.-Rate-Limiting-Algorithms)
 
 * [FixedWindow](410.-Rate-Limiting-Algorithms#-fixedwindow).
