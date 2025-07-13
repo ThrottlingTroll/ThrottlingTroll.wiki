@@ -37,7 +37,9 @@ ThrottlingTroll allows you to configure and use a self-limiting HttpClient (the 
 
 # [Generic, aka usable in any .NET project] How to initialize and configure
 
-Just create an instance of [ThrottlingTroll](https://github.com/ThrottlingTroll/ThrottlingTroll/blob/main/ThrottlingTroll.Core/ThrottlingTroll.cs) class.  Alternatively, use `.AddThrottlingTroll()` extension method to add an instance of [IThrottlingTroll](https://github.com/ThrottlingTroll/ThrottlingTroll/blob/main/ThrottlingTroll.Core/IThrottlingTroll.cs) to your DI container.
+Just create an instance of [ThrottlingTroll](https://github.com/ThrottlingTroll/ThrottlingTroll/blob/main/ThrottlingTroll.Core/ThrottlingTroll.cs) class and provide rules and limits as ctor's parameters.
+ 
+Alternatively, use `.AddThrottlingTroll()` extension method to add an instance of [IThrottlingTroll](https://github.com/ThrottlingTroll/ThrottlingTroll/blob/main/ThrottlingTroll.Core/IThrottlingTroll.cs) to your DI container. This option will also automatically pick rules and limits from your app config.
 
 Then use `IThrottlingTroll.WithThrottlingTroll()` methods to limit your payloads.
 
