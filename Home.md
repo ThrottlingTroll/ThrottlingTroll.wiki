@@ -1,6 +1,6 @@
 # Installing from NuGet
 
-ThrottlingTroll works with ASP.NET Core, Azure Functions (.NET Isolated) and Azure Functions with [ASP.NET Core Integration](https://learn.microsoft.com/en-us/azure/azure-functions/dotnet-isolated-process-guide?tabs=windows#aspnet-core-integration).
+ThrottlingTroll works with ASP.NET Core, Azure Functions, Azure Functions with [ASP.NET Core Integration](https://learn.microsoft.com/en-us/azure/azure-functions/dotnet-isolated-process-guide?tabs=windows#aspnet-core-integration) and, in fact, can be used in any .NET project.
 
 Depending on the platform your project is using, you need to install the correct ThrottlingTroll's NuGet package:
 
