@@ -45,6 +45,7 @@ Then use `IThrottlingTroll.WithThrottlingTroll()` methods to limit your payloads
 
 * [FixedWindow](410.-Rate-Limiting-Algorithms#-fixedwindow).
 * [SlidingWindow](410.-Rate-Limiting-Algorithms#-slidingwindow).
+* [LeakyBucket](410.-Rate-Limiting-Algorithms#-leakybucket).
 * [Semaphore](410.-Rate-Limiting-Algorithms#-semaphore) aka Concurrency Limiter.
 * [CircuitBreaker](410.-Rate-Limiting-Algorithms#-circuitbreaker).
 
